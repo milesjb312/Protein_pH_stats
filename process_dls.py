@@ -102,8 +102,10 @@ def statisticize(protein_list:list,name:str = 'none', control_variable:str = 'No
             else:
                     scatter_handle = plt.scatter(jittered_pHs, Z_avgs, marker='o', color=color, alpha=0.2)
                     handles.append(scatter_handle)
-            plt.xlabel(f'pH')
-            plt.ylabel(f'Z Average')
+            plt.xlabel(f'pH',fontsize=14)
+            plt.ylabel(f'Z Average',fontsize=14)
+            plt.xticks(fontsize=12)
+            plt.yticks(fontsize=12)
             #print(f'np.std(Z_avgs):{np.std(Z_avgs)}')
             #plt.fill_between(master_pHs,lower_ses, upper_ses,color=color, alpha=0.12)
             z_avgs_minus_outliers = [Z_avg for Z_avg in Z_avgs if (np.mean(Z_avgs)-3*np.std(Z_avgs))<Z_avg<(np.mean(Z_avgs)+3*np.std(Z_avgs))]
@@ -170,8 +172,8 @@ def statisticize(protein_list:list,name:str = 'none', control_variable:str = 'No
     plt.show()
     plt.close()
 
-#statisticize(['dt-1TEL-GG-TNK1.UBA','st-1TEL-GG-TNK1.UBA'],name='1TEL-GG-TNK1.UBA',PdI_cutoff=0.8,averaging=False)
-#statisticize(['dt-1TEL-sr-TNK1.UBA','st-1TEL-sr-TNK1.UBA'],name='1TEL-sr-TNK1.UBA',PdI_cutoff=0.8,averaging=False)
+statisticize(['dt-1TEL-GG-TNK1.UBA','st-1TEL-GG-TNK1.UBA'],name='1TEL-GG-TNK1.UBA',PdI_cutoff=0.8,averaging=False)
+statisticize(['dt-1TEL-sr-TNK1.UBA','st-1TEL-sr-TNK1.UBA'],name='1TEL-sr-TNK1.UBA',PdI_cutoff=0.8,averaging=False)
 #statisticize(['st-1TEL-GG-TNK1.UBA'],name='st-1TEL-GG-TNK1.UBA',PdI_cutoff=0.8,averaging=False,control_variable='PdI_range')
 #statisticize(['st-1TEL-sr-TNK1.UBA'],name='st-1TEL-sr-TNK1.UBA',PdI_cutoff=0.8,averaging=False,control_variable='PdI_range')
 #statisticize(['dt-1TEL-GG-TNK1.UBA'],name='dt-1TEL-GG-TNK1.UBA',PdI_cutoff=0.8,averaging=False,control_variable='PdI_range')
