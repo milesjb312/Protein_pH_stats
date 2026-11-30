@@ -855,6 +855,8 @@ def statisticize(proteins_and_tests:list,plot_singly=False,plot=False,tailored=F
                 plt.title(f"{format_chart_title(construct,len(protein_constructs))}\nReplicate Date: {date_text}",fontsize=14)
                 plt.ylabel(y_axis,fontsize=14)
                 plt.xlabel("pH",fontsize=14)
+                plt.xticks(fontsize=12)
+                plt.yticks(fontsize=12)
                 if any_starred_points:
                     asterisk_handle = plt.scatter([], [], marker='$*$', color='black', s=40)
                     handles_and_labels[asterisk_handle] = "Omitted from curve fitting"
@@ -1039,6 +1041,8 @@ def statisticize(proteins_and_tests:list,plot_singly=False,plot=False,tailored=F
                 plt.title(f"{protein_title}", fontsize = 14)
                 plt.ylabel(y_axis,fontsize=14)
                 plt.xlabel("pH",fontsize=14)
+                plt.xticks(fontsize=12)
+                plt.yticks(fontsize=12)
             else:
                 if (len(protein_constructs) == 2 or is_alone_knockout_comparison) and len(tests) == 1:
                     # Use the first construct as the base protein title
@@ -1046,6 +1050,8 @@ def statisticize(proteins_and_tests:list,plot_singly=False,plot=False,tailored=F
                     plt.title(f"{protein_title}", fontsize = 14)
                     plt.ylabel(y_axis,fontsize=14)
                     plt.xlabel("pH",fontsize=14)
+                    plt.xticks(fontsize=12)
+                    plt.yticks(fontsize=12)
             # add asterisk legend entry LAST so it appears on bottom row
             if combined_any_omitted_points:
                     asterisk_handle = plt.scatter([], [], marker='$*$', color='black', s=40)
