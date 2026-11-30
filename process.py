@@ -755,7 +755,7 @@ def statisticize(proteins_and_tests:list,plot_singly=False,plot=False,tailored=F
                 omitted_data = [y for y, omit in zip(construct_data, omitted_flags) if omit]
                 if len(omitted_data) > 0:
                     for x, y in zip(omitted_jittered_pHs, omitted_data):
-                        plt.annotate("*",(x, y),xytext=(0.005, 0.00005),textcoords="offset points",ha="left",va="bottom",color="black",fontsize=11,fontweight="light",zorder=6)
+                        plt.annotate("*",(x, y),xytext=(0.005, 0.00005),textcoords="offset points",ha="left",va="bottom",color="black",fontsize=12,fontweight="light",zorder=6)
                     any_starred_points = True
                     combined_any_omitted_points = True
                 if not is_special_behavior_plot:
@@ -834,7 +834,7 @@ def statisticize(proteins_and_tests:list,plot_singly=False,plot=False,tailored=F
                 omitted_data = [y for y, omit in zip(construct_data, omitted_flags) if omit]
                 if len(omitted_data) > 0:
                     for x, y in zip(omitted_jittered_pHs, omitted_data):
-                        plt.annotate("*",(x, y),xytext=(0.005, 0.00005),textcoords="offset points",ha="left",va="bottom",color="black",fontsize=11,fontweight="light",zorder=6)
+                        plt.annotate("*",(x, y),xytext=(0.005, 0.00005),textcoords="offset points",ha="left",va="bottom",color="black",fontsize=12,fontweight="light",zorder=6)
                     any_starred_points = True
                     combined_any_omitted_points = True
                 legend_label = format_legend_label(construct,test_name,protein_constructs,tests,biological_n_by_construct[construct_key])
@@ -857,8 +857,8 @@ def statisticize(proteins_and_tests:list,plot_singly=False,plot=False,tailored=F
                     for d in constructs_by_pH_by_date[construct_key][pH]["dates"]})
                 date_text = replicate_dates[0] if len(replicate_dates) == 1 else ", ".join(replicate_dates)
                 plt.title(f"{format_chart_title(construct,len(protein_constructs))}\nReplicate Date: {date_text}",fontsize=14)
-                plt.ylabel(y_axis)
-                plt.xlabel("pH")
+                plt.ylabel(y_axis,fontsize=14)
+                plt.xlabel("pH",fontsize=14)
                 if any_starred_points:
                     asterisk_handle = plt.scatter([], [], marker='$*$', color='black', s=40)
                     handles_and_labels[asterisk_handle] = "Omitted from curve fitting"
@@ -894,7 +894,7 @@ def statisticize(proteins_and_tests:list,plot_singly=False,plot=False,tailored=F
                 apply_custom_y_limits(protein_constructs, tests, plot_singly=True)
                 ax = plt.gca()
                 ax.yaxis.set_major_formatter(mticker.FormatStrFormatter('%.2f'))
-                plt.legend(handles,labels,handler_map={tuple: HandlerTuple(ndivide=2, pad=1)},loc="upper right")
+                #plt.legend(handles,labels,handler_map={tuple: HandlerTuple(ndivide=2, pad=1)},loc="upper right",fontsize=11)
                 safe_date_text = date_text.replace("/", "-").replace(", ", "_").replace(" ", "_")
                 plt.savefig(f"{BASE_DIR}/figures_with_stderrs/{construct.replace('/', '_')}_{test_name}_{safe_date_text}_single.png",dpi=300,bbox_inches="tight")
                 plt.show()
@@ -1041,15 +1041,15 @@ def statisticize(proteins_and_tests:list,plot_singly=False,plot=False,tailored=F
             if len(protein_constructs) == 1:
                 protein_title = format_chart_title(protein_constructs[0],len(protein_constructs))
                 plt.title(f"{protein_title}", fontsize = 14)
-                plt.ylabel(y_axis)
-                plt.xlabel("pH")
+                plt.ylabel(y_axis,fontsize=14)
+                plt.xlabel("pH",fontsize=14)
             else:
                 if (len(protein_constructs) == 2 or is_alone_knockout_comparison) and len(tests) == 1:
                     # Use the first construct as the base protein title
                     protein_title = format_chart_title(protein_constructs[0],len(protein_constructs))
                     plt.title(f"{protein_title}", fontsize = 14)
-                    plt.ylabel(y_axis)
-                    plt.xlabel("pH")
+                    plt.ylabel(y_axis,fontsize=14)
+                    plt.xlabel("pH",fontsize=14)
             # add asterisk legend entry LAST so it appears on bottom row
             if combined_any_omitted_points:
                     asterisk_handle = plt.scatter([], [], marker='$*$', color='black', s=40)
@@ -1068,7 +1068,7 @@ def statisticize(proteins_and_tests:list,plot_singly=False,plot=False,tailored=F
             apply_custom_y_limits(protein_constructs, tests, plot_singly=False)
             ax = plt.gca()
             ax.yaxis.set_major_formatter(mticker.FormatStrFormatter('%.2f'))
-            plt.legend(handles, labels,handler_map={tuple: HandlerTuple(ndivide=2, pad=1)},loc="upper right")
+            #plt.legend(handles, labels,handler_map={tuple: HandlerTuple(ndivide=2, pad=1)},loc="upper right",fontsize=11)
             safe_constructs = "_vs_".join([p.replace("/", "_") for p in protein_constructs])
             safe_tests = "_vs_".join(tests)
             plt.savefig(f"{BASE_DIR}/figures_with_stderrs/{safe_constructs}__{safe_tests}.png", dpi=300, bbox_inches="tight")
